@@ -77,7 +77,7 @@ jobs:
       - name: Build executable
         run: |
           sudo rm -rf /usr/lib/x86_64-linux-gnu/pkgconfig/openssl.pc
-          cmake -B build -DCMAKE_BUILD_TYPE=MinSizeRel -DZIG_TARGET=${{ matrix.target }} ${{ matrix.cmake }}
+          cmake -B build -DCMAKE_BUILD_TYPE=MinSizeRel -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DZIG_TARGET=${{ matrix.target }} ${{ matrix.cmake }}
           cmake --build build -t pppwn -- -j$(nproc)
           ${{ matrix.strip }} build/pppwn${{ matrix.ext }}
           ${{ matrix.upx }} build/pppwn${{ matrix.ext }}
